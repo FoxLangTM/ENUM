@@ -1,4 +1,3 @@
-<!-- spaceㅤ -->
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -23,236 +22,15 @@
         <link rel="preload" href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&family=Righteous&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&family=Righteous&display=swap"></noscript>
         <script type="application/ld+json">{"@context": "https://schema.org","@type": "SoftwareApplication","name": "Enum Editor","url": "https://enum-enb.pages.dev","operatingSystem": "Web","applicationCategory": "DeveloperApplication","description": "High-performance code editor for mobile devices."}</script>
-<style>
-:root { --bg: #131314; --panel: #282B2E; --current-cursor-color: #60cc3f; --accent: #807858; --text: #CAC4D0; --smalltext: #AAAAAA; --border: #3A3B3D; }
-/** { box-sizing: border-box; }*/
-body { 
-    touch-action: pan-y; margin: 0; background: var(--bg); color: var(--text);
-    background: #010101; /*#131417*/ /*background-image: url("https://raw.githubusercontent.com/FoxLangTM/Estetic/refs/heads/main/Images/Main-Enum.png");*/ background-position: center; background-repeat: no-repeat; background-size: cover; background-attachment: fixed;
-    font-family: "Nunito"; display: flex; flex-direction: column; 
-    overflow: hidden; user-select: none;
-    height: 100dvh;
-    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
-    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-i { -webkit-user-select: none; -ms-user-select: none; user-select: none; }
-
-.overlay { display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, .5); z-index: 81; pointer-events: none; }
-
-#highlighting-content { color: #b2b7bf; }
-.token.special-tag { color: #807858; } 
-.token.tag { color: #6A8759; }         
-.token.punctuation { color: #f5b36c; }
-.token.comment { color: #569cd6; font-style: italic; }     
-.token.keyword { color: #c586c0; }     
-.token.string { color: #ce9178; }
-.color-preview { display: inline-block; width: 0; height: 0; position: relative; vertical-align: middle; pointer-events: none; }
-.color-preview::before { content: ''; display: block; position: absolute; left: -16px; top: -8px; width: 12px; height: 12px; background: inherit; border-radius: 28px; border: 1px solid rgba(255,255,255,0.2); z-index: 2; }
-
-.toolbar { z-index: 9; position: absolute; width: 93%; height: 110px; box-sizing: border-box; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(38, 38, 39, 0.90); border: 1.21px solid #35353c; display: flex; justify-content: center; flex-direction: column; align-items: center; top: 10px; left: 50%; transform: translateX(-50%); border-radius: 22px; color: #A7A7A7; font-size: 1.1rem; box-shadow: #59595f40 0 45px 50px -7px; }
-.tool { position: relative; display: flex; justify-content: center; gap: 15px; padding: 10px; width: 90%; top: 5px; }
-.tool i { position: relative; width: 17px; height: 17px; zoom: 1.15; cursor: pointer; }
-.tabs { z-index: 10; flex-wrap: nowrap; white-space: nowrap; min-width: 100%; position: relative; top: auto; left: auto; display: flex; justify-content: center; gap: 10px; }
-.tab { flex-shrink: 0; overflow: hidden; position: relative; display: flex; font-family: "Kanit", sans-serif; transition: transform .3s ease; min-height: 28px; min-width: 79.47px; justify-content: center; align-items: center; box-shadow: 0 1.5px 10px -2px #1A1A1A; backdrop-filter: saturate(130%); padding: 4px 9px; border-radius: 15px; font-size: .8rem; text-size-adjust: none; -webkit-text-size-adjust: none; color: #636363; cursor: pointer; gap: 3px; }
-.tab::after {
-    content: "";
-    position: absolute;
-    top: var(--mouse-y, 50%);
-    left: var(--mouse-x, 50%);
-    width: 0;
-    height: 0;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
-    pointer-events: none;
-    opacity: 0;
-}
-
-.tab:active::after {
-    width: 200px;
-    height: 200px;
-    opacity: 1;
-    transition: 0s;
-}
-.tab.active { background: linear-gradient(90deg, hsla(223, 17%, 8%, 1) 0%, hsla(222, 35%, 7%, 1) 57%, hsla(228, 11%, 9%, 1) 74%, hsla(223, 17%, 8%, 1) 92%); font-weight: bold; border-radius: 28px; transform: scale(1.07); color: #E7E7E7; box-shadow: none;}
-.tab-transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, var(--current-cursor-color), transparent); opacity: 0; z-index: 10; pointer-events: none; transform: translateY(100%); }
-@keyframes slideUpFade { 0% { transform: translateY(100%); opacity: 0.3; } 50% { opacity: 0.1; } 100% { transform: translateY(-100%); opacity: 0; } }
-.animate-tab { animation: slideUpFade 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-@keyframes iconClick { 0% { transform: rotate(0deg); } 40% { transform: rotate(-7deg); } 60% { transform: rotate(0deg); } 80% { transform: rotate(7deg); } 100% { transform: rotate(0deg); } }
-.tab-icon-click { animation: iconClick 0.25s ease-out; }
-
-.editor-input::selection { background: rgba(45, 45, 45, .5); border-radius: 20px; }
-.editor-container { z-index: 8; box-sizing: border-box; left: 50%; transform: translateX(-50%); border-bottom: 2px solid transparent; box-shadow: #202020 0 0px 18px 5.2px; border-radius: 14.2px 14.2px 30px 30px; position: relative; width: 93%; flex-grow: 1; display: flex; align-items: stretch; background: rgba(255,255,255,0.01); overflow: hidden; margin-top: 108px; margin-bottom: 45px; padding-top: 18px; background-size: cover; background-position: center bottom; background-size: 100% 100%; background-repeat: no-repeat; background-attachment: scroll; background-color: var(--bg); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-.editor-container:focus-within { box-shadow: 0 0 15px rgba(02, 02, 02, 0.1); }
-.line-numbers { flex-shrink: 0; margin: 0; white-space: pre; font-family: "Righteous", sans-serif; position: relative; line-height: 22px; padding: 10px 5px; text-align: right; color: #555; user-select: none; width: 30px; right: 0; overflow: hidden; pointer-events: none; }
-.fast-scroll-active { will-change: transform, filter; filter: blur(1.8px); transform: scaleY(1.16) scaleX(0.98); transition: filter 0.2s ease, transform 0.2s ease; opacity: 0.8; }
-.line-numbers.scrolling { text-shadow: 0 0 10px #1a1a1a; }
-.line-marker { position: relative; left: 10px; top: 10px; width: 6px; height: 6px; background-color: var(--accent); border-radius: 50%; z-index: 20; transition: top 0.15s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
-.editor-input { position:relative; caret-color: var(--current-cursor-color); flex-grow: 1; padding: 10px; background: transparent; border: none; outline: none; resize: none; white-space: pre; user-select: text; -webkit-user-select: text; }
-.editor-container::-webkit-scrollbar, #editor::-webkit-scrollbar { width: 15px !important; height: 0px !important; }
-.editor-container::-webkit-scrollbar-thumb, #editor::-webkit-scrollbar-thumb { background: #434246 !important; border-radius: 10px; border: 2px solid var(--bg); min-height: 40px !important; }
-.editor-container::-webkit-scrollbar-track, #editor::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
-
-.editor-wrapper { transition: filter 0.2s ease-out; background: transparent; position: relative; flex-grow: 1; overflow: hidden; }
-.content-blur { filter: blur(8px) !important; }
-#highlighting, #editor {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    margin: 0; padding: 10px;
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 22px; 
-    white-space: pre;
-    tab-size: 4;
-    -moz-tab-size: 4;
-    word-break: break-all;
-    outline: none;
-    border: none;
-    box-sizing: border-box;
-    -webkit-text-size-adjust: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased; }
-#editor { mix-blend-mode: normal; z-index: 2; color: transparent !important; user-select: none !important; -webkit-user-select: none !important; background: transparent !important; transition: caret-color 0.3s }
-#editor:focus { overflow-anchor: none; transform: translateZ(0); }
-#highlighting { z-index: 0; overflow: hidden; pointer-events: none; }
-#highlighting, #highlighting-content, #editor { font-display: swap; font-family: "Nunito", "Quicksand", sans-serif !important; font-weight: 700; font-optical-sizing: auto; font-variation-settings:"wdth" 100; }
-
-.shadow { pointer-events: none; position: fixed; z-index: 10; background: linear-gradient(to bottom, rgba(255,0,0,0), rgba(13, 12, 17, 1)); width: 100%; height: 68px; bottom: 0;}
-.fab { transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 2.2); color:#858F8C; background:rgba(0,0,0,.08); backdrop-filter: url(#glass); -webkit-backdrop-filter:url(#glass); position: fixed; z-index: 12; bottom: 30px; left: 50%; transform: translateX(-50%); min-width: 50px; min-height: 50px; border-radius: 50px; display: flex; justify-content: center; align-items: center; font-size: 20px; outline: none; cursor: pointer; }
-.fab i { zoom: 0.9; }
-.fab:hover { transform: translate(-50%, -1px) scale(1.11); background-color: rgba(0,0,0,.1); border-radius: 28px;}
-body:has(footer .fab:hover) .editor-container { border-bottom: .5px solid #807858; }
-.more-btn { transition: transform .3s ease; background: #25282C; width: 40px; height: 40px; align-items: center; display: flex; justify-content: center; border-radius: 19.8px; border: 1.76px solid #495059; position: fixed; bottom: 30px; right: 18px; z-index: 15; }
-.more-btn:hover { transform: scale(1.15); border-radius: 28px;}
-.more-btn:focus ~ .menu { display: flex; }
-.more-btn:focus { outline: none; }
-.menu { transform: translateY(120%) scale(0.8); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; transform-origin: bottom right; flex-direction: column; display: flex; visibility: hidden; background: #262627; border-radius: 13px; bottom: 100px; right: 18px; position: absolute; padding: 20px; z-index: 21;}
-.menu.show { visibility: visible; opacity: 1; transform: translateY(0) scale(1); }
-.menu-tab { opacity: 0; transform: translateX(20px); transition: all 0.3s ease; font-family: "Kanit", sans-serif; width: 90px; height: 20px; background: rgba(0,0,0,0); border: 1px solid #333; padding: 6px 18px; border-radius: 28px; font-size: .8rem; justify-content: center; align-items: center; cursor: pointer; }
-.menu-tab:hover { background: #333; transform: scale(.95); }
-.menu.show .menu-tab { opacity: 1; transform: translateX(0); }
-.menu.show .menu-tab:nth-child(1) { transition-delay: 0.1s; } .menu.show .menu-tab:nth-child(2) { transition-delay: 0.2s; } .menu.show .menu-tab:nth-child(3) { transition-delay: 0.3s; }
-
-#preview-container { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #272727; z-index: 100; flex-direction: column; border-radius: 18.2px 18.2px 0 0; transition: transform .3s cubic-bezier(.25, 1, .5, 1); transform: translateZ(0); }
-.drag-handle { border-radius: 5px; border-bottom: 5.76px solid var(--border); position: relative; width: 100%; height: 15px; display: flex; justify-content: center; align-items: center; touch-action: none; z-index: 101; }
-.drag-handle::after { content: ''; width: 40px; height: 5px; background: #ccc; border-radius: 10px; }
-#preview-frame { border: none; flex-grow: 1; width: 100%; height: 100%; pointer-events: auto; }
-
-.locate { position:absolute; transform:translate(-50%, -50%); left:50%; top:40%; padding: 15px;width:83%; height:50px; flex-direction:column; display:none; justify-content:center; align-items:center; z-index:98; background:#1E1F24; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .2), 0 6px 15px 0 rgba(18, 19, 24, .19); border-radius:24px; }
-.locate-input { text-decoration: none; color:#B3B3B3; text-align:center; flex-grow:1; outline:none; background:#121318; border:none; border-radius:20px; width:90%; bottom:50%;} 
-.search-line-item { padding: 8px; border-bottom: 1px solid #333; cursor: pointer; font-size: 0.85rem; color: #AAA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.search-line-item:hover { background: #2a2b30; color: var(--current-cursor-color); }
-.search-line-number { color: var(--accent); font-weight: bold; margin-right: 10px; font-family: monospace; }
-.search-results { width: 90%; max-height: 150px; overflow-y: auto; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.search-item { background: var(--panel); border: 1px solid var(--accent); color: var(--text); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; transition: background 0.2s; }
-.search-item:active { background: var(--accent); color: #fff; }
-.locate { height: auto; min-height: 50px; padding-bottom: 20px; }
-
-.console-panel { position: absolute; transform: translate(-50%, -50%); left: 50%; top: 45%; padding: 15px; width: 85%; min-height: 100px; max-height: 60vh; display: none; flex-direction: column; z-index: 99; background: #1E1F24; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-radius: 24px; }
-.console-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--accent); font-weight: bold; }
-.console-logs { overflow-y: auto; flex-grow: 1; font-family: monospace; font-size: 0.85rem; }
-.log-item { padding: 8px; border-bottom: 1px solid #333; cursor: pointer; border-radius: 8px; margin-bottom: 4px; }
-.log-error { background: rgba(237, 74, 74, 0.1); color: #ed4a4a; }
-.log-info { color: #60cc3f; }
-.log-line { font-weight: bold; margin-right: 8px; color: var(--text); background: #333; padding: 2px 6px; border-radius: 4px; }
-
-.delete-wave-overlay { position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, #eb4034 0%, #eb4034 50%, #020202 50%, #020202 100%); z-index: 50; pointer-events: none; opacity: 1;}
-@keyframes solid-sweep { 0% { top: -100%; } 50% { top: 0%; } 100% { top: 100%; }}
-.animate-delete { animation: solid-sweep 0.7s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
-
-.file-explorer { position: absolute; bottom: 100px; right: 18px; width: 180px; background: #262627; border-radius: 13px 13px 5px 13px; z-index: 21; display: none; flex-direction: column; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform-origin: bottom right; animation: menuAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);}
-.file-explorer.show { display: flex; }
-@keyframes menuAppear { 0% { transform: scale(0.5); opacity: 0; }100% { transform: scale(1); opacity: 1; }}
-.explorer-header { padding: 10px; font-size: 0.8rem; color: var(--accent); border-bottom: 1px solid #333; margin-bottom: 5px; font-weight: bold;}
-.file-list { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-.file-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #282B2E; border-radius: 28px; color: #CCC; font-size: 0.75rem; border: 1px solid #333;}
-.file-item:active { background: #444; transform: scale(0.95); }
-.explorer-footer { margin-top: 8px; border-top: 1px solid #333; padding-top: 8px; }
-.btn-create-trigger { width: 100%; padding: 10px; border: none; border-radius: 28px; background: var(--panel); color: var(--text); font-size: 0.8rem; cursor: pointer; border: 1px solid var(--accent);}
-.modal-overlay { 
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-    background: rgba(0, 0, 0, 0);
-    z-index: 150; justify-content: center; align-items: center;
-}
-
-.modal-content { 
-    background: #3f404570; padding: 25px; border-radius: 24px; width: 70%; max-width: 400px; 
-    display: flex; flex-direction: column; gap: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-}
-
-.modal-content h3 { margin: 0; font-family: "Kanit"; color: var(--text); font-size: 1.1rem; }
-.modal-content input, .modal-content select { 
-    background: #12131880; color: white; padding: 12px; 
-    border-radius: 12px; border: none; outline: none; font-family: "Nunito";
-}
-.modal-content input:focus { filter: brightness(150%); }
-.modal-buttons { display: flex; gap: 10px; margin-top: 10px; }
-.btn-modal { 
-    flex: 1; padding: 12px; border-radius: 28px; border: none; font-weight: bold; 
-    cursor: pointer; font-family: "Kanit";
-}
-.btn-cancel { background: #444; color: white; }
-.btn-confirm { background: #5a5a5a !important; color: #000 !important; }
-
-.format-sparkle-overlay { position: fixed; top: 50%; left: 50%; width: 2px; height: 2px; background: radial-gradient(circle, #777 0%, #282828 40%, transparent 70%); border-radius: 50%; transform: translate(-50%, -50%) scale(0); z-index: 200; pointer-events: none; box-shadow: 0 0 20px #fff;}
-@keyframes sparkle-burst { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(500); opacity: 1; filter: brightness(2); } 100% { transform: translate(-50%, -50%) scale(1000); opacity: 0; }}
-.animate-sparkle { animation: sparkle-burst 0.6s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;}
-.virtual-selection { background-color: rgba(96, 204, 63, 0.3); position: absolute; pointer-events: none; z-index: -1;}
-</style>
+        <script src="https://cdn.jsdelivr.net/gh/FoxLangTM/Boostie-scroll-engine/boostie.min.js" defer></script>
+        <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header role="banner">
         <h1 class="brand-core" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
             Enum | Html Editor by <small aria-label="Author">FoxLangTM</small>
         </h1>
-        
-        <div class="toolbar" id="main-toolbar" role="group" aria-label="Editor utilities">
-            <div class="tool">
-                <i class="fa-solid fa-cube" data-action="console" role="button" aria-label="Console"></i> 
-                <i class="fa-regular fa-clipboard" data-action="paste" role="button" aria-label="Paste from clipboard"></i> 
-                <i class="fa-regular fa-trash-can" data-action="trash" role="button" aria-label="Delete code"></i>
-                <i class="fa-solid fa-rotate-left" data-action="undo" role="button" aria-label="Undo"></i>
-                <i class="fa-solid fa-rotate-right" data-action="redo" role="button" aria-label="Redo"></i>
-                <i class="fa-solid fa-bars" data-action="bars" role="button" aria-label="Main menu"></i> 
-                <i style="color: var(--accent);" class="fa-regular fa-floppy-disk" data-action="save" role="button" aria-label="Save code"></i> 
-                <i class="fa-solid fa-up-right-from-square" data-action="export" role="button" aria-label="Export"></i>
-            </div>
-            <nav class="tabs" role="tablist" aria-label="Selection of coding language">
-                <div class="tab" style="text-align-last: right;" role="tab" aria-selected="false" data-tab="css"><i class="fa-solid fa-fill-drip"></i> CSS</div>
-                <div class="tab active" style="text-align-last: center;" role="tab" aria-selected="true" data-tab="html">HT <i class="fa-solid fa-cube" style="rotate: 30deg; zoom: 0.8;"></i> ML</div>
-                <div class="tab" style="text-align-last: left;" role="tab" aria-selected="false" data-tab="js">JS <i class="fa-regular fa-hard-drive"></i></div>
-            </nav>
-        </div>
     </header>
-    
-    <aside>
-        <div class="more-btn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="More options">
-            <i class="fa-solid fa-mattress-pillow"></i>
-        </div>
-        <div class="menu" role="menu">
-            <div class="menu-tab" role="menuitem" onmousedown="formatCode()"><i class="fa-solid fa-wand-magic-sparkles"></i> Format</div>
-            <div class="menu-tab" role="menuitem" onmousedown="searchCode()">Search <i class="fa-solid fa-magnifying-glass-arrow-right"></i></div>
-            <div class="menu-tab" role="menuitem" role="button"><i class="fa-solid fa-bars-progress"></i> Beta</div>
-        </div>
-        <div class="overlay"></div>
-    </aside>
-
-    <section class="locate" id="locate" role="search">
-        <input class="locate-input" id="locate-input" placeholder="search (min. 3 letters)..." aria-label="Search in code">
-        <div id="search-results-list" style="width: 100%; overflow-y: auto; margin-top: 10px; max-height: 200px;"></div>
-        <h5 onclick="searchCode()" style="cursor:pointer; margin-top:10px;">Close</h5>
-    </section>
-    
-    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:99; justify-content:center; align-items:center;">
-        <div style="background:var(--panel); padding:20px; border-radius:16px; width:80%; text-align:center; border:1px solid var(--border);">
-            <p id="modal-title" style="margin-bottom:20px;">Delete code/text?</p>
-            <button onclick="hideTrash()" style="background:#434246; border:none; color:white; padding:10px 20px; border-radius:8px; margin-right:10px;">Cancel</button>
-            <button onclick="confirmTrash()" style="background:#ed4a4a; border:none; color:white; padding:10px 20px; border-radius:8px;">Delete</button>
-        </div>
-    </div>
 
     <main id="main-content" style="display: contents;">
         <div id="delete-wave" class="delete-wave-overlay"></div>
@@ -267,16 +45,59 @@ body:has(footer .fab:hover) .editor-container { border-bottom: .5px solid #80785
         </div>
     </main>
 
+    <footer role="contentinfo">
+        <div class="fab" onclick="runPreview()" role="button" aria-label="Run Code"><i class="fa-solid fa-splotch"></i></div>
+    </footer>
+
+    <aside>
+        <div class="more-btn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+            <i class="fa-solid fa-mattress-pillow"></i>
+        </div>
+        <div class="menu" role="menu">
+            <div class="menu-tab" role="menuitem" onmousedown="formatCode()"><i class="fa-solid fa-wand-magic-sparkles"></i> Format</div>
+            <div class="menu-tab" role="menuitem" onmousedown="searchCode()"><i class="fa-solid fa-magnifying-glass"></i> Search</div>
+            <div class="menu-tab" role="menuitem"><i class="fa-solid fa-flask"></i> Beta</div>
+        </div>
+        <div class="overlay"></div>
+    </aside>
+
+    <div class="toolbar" id="main-toolbar" role="group" aria-label="Editor utilities">
+        <div class="tool">
+            <i class="fa-solid fa-terminal" data-action="console" role="button" aria-label="Console"></i> 
+            <i class="fa-regular fa-clipboard" data-action="paste" role="button" aria-label="Paste from clipboard"></i> 
+            <i class="fa-regular fa-trash-can" data-action="trash" role="button" aria-label="Delete code"></i>
+            <i class="fa-solid fa-rotate-left" data-action="undo" role="button" aria-label="Undo"></i>
+            <i class="fa-solid fa-rotate-right" data-action="redo" role="button" aria-label="Redo"></i>
+            <i class="fa-solid fa-bars" data-action="bars" role="button" aria-label="Main menu"></i> 
+            <i class="fa-regular fa-floppy-disk" data-action="save" role="button" aria-label="Save code"></i> 
+            <i class="fa-solid fa-arrow-up-right-from-square" data-action="export" role="button" aria-label="Export"></i>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Selection of coding language">
+            <div class="tab" role="tab" aria-selected="false" data-tab="css"><i class="fa-solid fa-fill-drip"></i> CSS</div>
+            <div class="tab active" role="tab" aria-selected="true" data-tab="html">HTML</div>
+            <div class="tab" role="tab" aria-selected="false" data-tab="js"><i class="fa-solid fa-bolt"></i> JS</div>
+        </nav>
+    </div>
+
+    <section class="locate" id="locate" role="search">
+        <input class="locate-input" id="locate-input" placeholder="search (min. 3 letters)..." aria-label="Search in code">
+        <div id="search-results-list" style="width: 100%; overflow-y: auto; margin-top: 10px; max-height: 200px;"></div>
+        <h5 onclick="searchCode()" style="cursor:pointer; margin:10px 0 0; color: var(--accent); font-family:var(--font-sans); text-align:center;">Close</h5>
+    </section>
+
+    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); z-index:150; justify-content:center; align-items:center;">
+        <div style="background: var(--toolbar-bg); border: 1px solid var(--border); padding:24px; border-radius:20px; width:80%; max-width:340px; text-align:center;">
+            <p id="modal-title" style="margin-bottom:24px; color: #fff; font-weight:600; font-size:1.1rem;">Delete code/text?</p>
+            <button onclick="hideTrash()" style="background:rgba(255,255,255,0.05); border:none; color:var(--text); padding:12px 20px; border-radius:12px; margin-right:10px; font-family:var(--font-sans); cursor:pointer;">Cancel</button>
+            <button onclick="confirmTrash()" style="background:#ef4444; border:none; color:white; padding:12px 20px; border-radius:12px; font-family:var(--font-sans); cursor:pointer;">Delete</button>
+        </div>
+    </div>
+
     <div id="preview-container">
         <div class="drag-handle" id="preview-handle"></div>
         <iframe id="preview-frame" title="Live Preview"></iframe>
     </div>
 
-    <footer role="contentinfo">
-        <div class="fab" onclick="runPreview()" role="button" aria-label="Run Code"><i class="fa-solid fa-splotch"></i></div>
-        <div class="shadow"></div>
-    </footer>
-    
     <section class="console-panel" id="console-panel" aria-label="Console Panel">
         <div class="console-header">
             <span><i class="fa-solid fa-terminal"></i> Console</span>
@@ -286,13 +107,6 @@ body:has(footer .fab:hover) .editor-container { border-bottom: .5px solid #80785
             <div class="log-info" style="padding:10px;">No errors! Check preview</div>
         </div>
     </section>
-
-    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
-        <filter id="glass" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur"/>
-            <feDisplacementMap id="disp" in="blur" in2="map" scale="0.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-        </filter>
-    </svg>
 
     <div id="file-explorer" class="file-explorer" aria-label="File Explorer">
         <div class="explorer-header">PROJECT</div>
@@ -318,7 +132,7 @@ body:has(footer .fab:hover) .editor-container { border-bottom: .5px solid #80785
             </div>
         </div>
     </div>
-
+    <script>fetch('https://raw.githubusercontent.com/FoxLangTM/WaterMorphism/main/svg.html').then(r=>r.text()).then(s=>document.body.insertAdjacentHTML('afterbegin',s))</script>
     <script src="/script.js" defer></script>
 </body>
 </html>
